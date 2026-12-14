@@ -18,7 +18,7 @@ const AUTH_STORAGE_KEY = 'siv_lehri_current_user_v1';
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [currentUser, setCurrentUser] = useState<Partner | null>(() => {
-    if (typeof window === 'undefined') return PARTNERS[0]; // Default Maulik for SSR
+    if (typeof window === 'undefined') return null;
     try {
       const saved = localStorage.getItem(AUTH_STORAGE_KEY);
       if (saved) {
@@ -27,8 +27,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     } catch {
       // ignore
     }
-    // Default to Maulik Gajera for easy out-of-the-box first launch as requested ("easy for people who do not know Excel, do not ask me many questions")
-    return PARTNERS[0];
+    return null; // REQUIRE LOGIN BY DEFAULT — NO AUTO-LOGIN AS MAULIK WITHOUT AUTH
   });
 
   const [activeScreen, setActiveScreen] = useState<ActiveScreen>('home');
