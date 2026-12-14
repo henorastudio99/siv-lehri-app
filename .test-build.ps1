@@ -1,0 +1,1 @@
+& "C:\Users\mauli\siv-lehri-app\node_modules\.bin\next" build
