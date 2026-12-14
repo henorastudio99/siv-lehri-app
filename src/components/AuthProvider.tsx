@@ -40,7 +40,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, [currentUser]);
 
   const login = async (emailOrName: string, password: string) => {
-    // 1. First, check if partner exists
+    // 1. Check if partner exists
     const found = PARTNERS.find(
       (p) =>
         p.email.toLowerCase() === emailOrName.toLowerCase() ||
@@ -51,24 +51,21 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       return { success: false, error: 'Partner not found.' };
     }
 
-    // 2. Check for personal password in LocalStorage
-    const PASS_KEY = `siv_lehri_pass_${found.id}`;
-    const storedPass = localStorage.getItem(PASS_KEY);
+    // 2. Define hardcoded passwords
+    const PASSWORDS: Record<string, string> = {
+      'partner-maulik': 'Maulik@1633',
+      'partner-hetvi': 'Hetvi@2930',
+      'partner-naina': 'Naina@8111',
+      'partner-deepak': 'Deepak@4111',
+    };
 
-    if (!storedPass) {
-      // First time setting password
-      localStorage.setItem(PASS_KEY, password);
+    // 3. Verify exact password
+    if (PASSWORDS[found.id] === password) {
       setCurrentUser(found);
       return { success: true };
     }
 
-    // 3. Verify existing password
-    if (storedPass === password) {
-      setCurrentUser(found);
-      return { success: true };
-    }
-
-    return { success: false, error: 'Incorrect password.' };
+    return { success: false, error: 'Invalid password. Access denied.' };
   };
 
   const logout = () => {

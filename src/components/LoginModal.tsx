@@ -43,7 +43,7 @@ export function LoginModal() {
           <h2 className="text-2xl font-bold text-gray-900">SIV LEHRI & CO</h2>
           <p className="text-sm font-medium text-rose-600">Women's Clothing Firm • Partner Portal</p>
           <p className="mt-2 text-xs text-gray-500">
-            Secure private login. Please select your profile and enter your password.
+            Secure private login. Please enter your profile password to access.
           </p>
         </div>
 
@@ -96,7 +96,7 @@ export function LoginModal() {
               />
             </div>
             <p className="mt-1 text-[11px] text-gray-500">
-              💡 Tip: First time? Just enter your chosen password to set it up!
+              💡 Enter the exact personal password assigned to your profile.
             </p>
           </div>
 
