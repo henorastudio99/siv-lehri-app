@@ -18,8 +18,19 @@ export function LoginModal() {
     setError('');
   };
 
-  const handleQuickLogin = (name: string) => {
-    login(name);
+  const handleLogin = async () => {
+    if (!selectedPartner) {
+      setError('Please select a partner profile first.');
+      return;
+    }
+    if (!password) {
+      setError('Please enter your password.');
+      return;
+    }
+    const result = await login(selectedPartner, password);
+    if (!result.success) {
+      setError(result.error || 'Login failed.');
+    }
   };
 
   return (
@@ -32,7 +43,7 @@ export function LoginModal() {
           <h2 className="text-2xl font-bold text-gray-900">SIV LEHRI & CO</h2>
           <p className="text-sm font-medium text-rose-600">Women's Clothing Firm • Partner Portal</p>
           <p className="mt-2 text-xs text-gray-500">
-            Secure private login. Only authorized partners can access company accounts.
+            Secure private login. Please select your profile and enter your password.
           </p>
         </div>
 
@@ -85,7 +96,7 @@ export function LoginModal() {
               />
             </div>
             <p className="mt-1 text-[11px] text-gray-500">
-              💡 Tip: Click any partner above and tap Login below to enter instantly.
+              💡 Tip: First time? Just enter your chosen password to set it up!
             </p>
           </div>
 
@@ -93,11 +104,11 @@ export function LoginModal() {
 
           <button
             type="button"
-            onClick={() => handleQuickLogin(selectedPartner)}
+            onClick={handleLogin}
             className="w-full rounded-xl bg-rose-600 py-3.5 text-sm font-bold text-white shadow-md hover:bg-rose-700 active:scale-98 transition-all flex items-center justify-center gap-2"
           >
             <Sparkles className="h-4 w-4" />
-            Login as {selectedPartner}
+            Login / Set Password
           </button>
         </div>
 
